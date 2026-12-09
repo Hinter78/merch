@@ -19,13 +19,15 @@ body {
 #village { position: fixed; left: 0; bottom: 0; width: 100%; height: 190px; z-index: 0; pointer-events: none; }
 #snow { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
 #sleigh { position: fixed; top: 70px; left: 0; width: 640px; height: 90px; z-index: 1; pointer-events: none; transform: translateX(-700px); filter: drop-shadow(0 0 8px rgba(255, 210, 59, 0.6)); }
-#sleigh.fly { animation: flyAcross 16s linear forwards; }
+#sleigh.fly { animation: flyAcross 14s linear forwards, bob 3s ease-in-out infinite; }
 @keyframes flyAcross {
-  0%   { transform: translateX(-700px) translateY(0); }
-  25%  { transform: translateX(25vw) translateY(-18px); }
-  50%  { transform: translateX(50vw) translateY(10px); }
-  75%  { transform: translateX(75vw) translateY(-14px); }
-  100% { transform: translateX(calc(100vw + 40px)) translateY(0); }
+  from { transform: translateX(-700px); }
+  to   { transform: translateX(calc(100vw + 60px)); }
+}
+@keyframes bob {
+  0%, 100% { translate: 0 0; }
+  25%      { translate: 0 -16px; }
+  75%      { translate: 0 12px; }
 }
 #sleigh .nose { animation: twinkle 0.6s infinite alternate; }
 .wrap { position: relative; z-index: 2; max-width: 900px; margin: 0 auto; text-align: center; }
@@ -366,8 +368,10 @@ setInterval(tick, 1000);
 var sleigh = document.getElementById('sleigh');
 function flySleigh() {
   sleigh.classList.remove('fly');
-  void sleigh.offsetWidth;
-  sleigh.classList.add('fly');
+  sleigh.getBoundingClientRect();
+  requestAnimationFrame(function() {
+    sleigh.classList.add('fly');
+  });
 }
 setTimeout(flySleigh, 3000);
 setInterval(flySleigh, 30000);
