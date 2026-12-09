@@ -6,12 +6,21 @@
 <title>Hunter Liston's Merch</title>
 <style>
 * { box-sizing: border-box; }
-body { margin: 0; font-family: Arial, Helvetica, sans-serif; background: linear-gradient(to bottom, #0b1d3a 0%, #1b3a5c 55%, #2f5d7c 100%); background-attachment: fixed; color: #ffffff; min-height: 100vh; padding: 40px 16px 200px; position: relative; }
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: linear-gradient(to bottom, #0b1d3a 0%, #1b3a5c 55%, #2f5d7c 100%);
+  background-attachment: fixed;
+  color: #ffffff;
+  min-height: 100vh;
+  padding: 40px 16px 200px;
+  position: relative;
+}
 #village { position: fixed; left: 0; bottom: 0; width: 100%; height: 190px; z-index: 0; pointer-events: none; }
 #snow { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
 .wrap { position: relative; z-index: 2; max-width: 900px; margin: 0 auto; text-align: center; }
 h1 { font-size: 2.2rem; margin-bottom: 4px; color: #f5e6c8; text-shadow: 0 2px 8px rgba(0,0,0,0.6); position: relative; display: inline-block; }
-.hat { position: absolute; top: -26px; left: -22px; width: 54px; height: 44px; transform: rotate(-18deg); pointer-events: none; }
+.hat { position: absolute; top: -26px; left: -22px; width: 54px; height: 44px; transform: rotate(-18deg); pointer-events: auto; cursor: pointer; }
 p.tagline { color: #f5e6c8; margin-top: 0; margin-bottom: 36px; text-shadow: 0 2px 6px rgba(0,0,0,0.6); }
 .grid { display: flex; flex-wrap: wrap; gap: 20px; justify-content: center; }
 .card { width: 260px; padding: 20px; border-radius: 16px; background: rgba(5, 15, 30, 0.88); border: 1px solid rgba(245, 230, 200, 0.35); }
@@ -51,152 +60,155 @@ a.home { display: inline-block; margin-top: 36px; color: #f5e6c8; text-shadow: 0
 <body>
 
 <svg id="village" viewBox="0 0 1200 190" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">
-<path d="M0 150 Q150 100 300 140 T600 130 T900 140 T1200 120 L1200 190 L0 190 Z" fill="#243f5c"/>
-<g fill="#16314a">
-<polygon points="60,150 85,95 110,150"/><polygon points="95,150 125,80 155,150"/>
-<polygon points="980,145 1005,90 1030,145"/><polygon points="1015,145 1045,78 1075,145"/>
-</g>
-<g>
-<rect x="170" y="120" width="70" height="50" fill="#3a2a2a"/>
-<polygon points="160,122 205,88 250,122" fill="#f4f8fb"/>
-<rect x="185" y="135" width="14" height="16" fill="#ffd36b"/>
-<rect x="210" y="135" width="14" height="16" fill="#ffd36b"/>
-<rect x="225" y="96" width="10" height="18" fill="#3a2a2a"/>
-</g>
-<g>
-<rect x="330" y="110" width="90" height="65" fill="#4a2f35"/>
-<polygon points="318,112 375,70 432,112" fill="#f4f8fb"/>
-<rect x="345" y="128" width="16" height="18" fill="#ffd36b"/>
-<rect x="385" y="128" width="16" height="18" fill="#ffd36b"/>
-<rect x="362" y="150" width="14" height="25" fill="#2a1a1a"/>
-</g>
-<g>
-<rect x="520" y="95" width="60" height="85" fill="#3a3550"/>
-<polygon points="512,97 550,50 588,97" fill="#f4f8fb"/>
-<rect x="540" y="68" width="20" height="20" fill="#ffd36b"/>
-<rect x="540" y="115" width="20" height="20" fill="#ffd36b"/>
-<rect x="545" y="150" width="10" height="30" fill="#2a1a1a"/>
-</g>
-<g>
-<rect x="680" y="118" width="85" height="55" fill="#3d3a2a"/>
-<polygon points="670,120 722,82 775,120" fill="#f4f8fb"/>
-<rect x="695" y="134" width="14" height="16" fill="#ffd36b"/>
-<rect x="735" y="134" width="14" height="16" fill="#ffd36b"/>
-<rect x="745" y="92" width="10" height="18" fill="#3d3a2a"/>
-</g>
-<g>
-<rect x="850" y="112" width="80" height="62" fill="#4a2f35"/>
-<polygon points="840,114 890,74 940,114" fill="#f4f8fb"/>
-<rect x="865" y="130" width="14" height="16" fill="#ffd36b"/>
-<rect x="900" y="130" width="14" height="16" fill="#ffd36b"/>
-</g>
-<g>
-<rect x="1090" y="125" width="66" height="50" fill="#3a2a2a"/>
-<polygon points="1080,127 1123,92 1166,127" fill="#f4f8fb"/>
-<rect x="1105" y="140" width="12" height="14" fill="#ffd36b"/>
-<rect x="1130" y="140" width="12" height="14" fill="#ffd36b"/>
-</g>
-<g fill="#1d5a3c">
-<polygon points="280,170 300,120 320,170"/><polygon points="450,172 470,125 490,172"/>
-<polygon points="610,172 628,130 646,172"/><polygon points="790,172 810,122 830,172"/>
-<polygon points="1000,174 1022,125 1044,174"/>
-</g>
-<path d="M0 172 Q200 158 400 170 T800 168 T1200 165 L1200 190 L0 190 Z" fill="#f4f8fb"/>
+  <path d="M0 150 Q150 100 300 140 T600 130 T900 140 T1200 120 L1200 190 L0 190 Z" fill="#243f5c"/>
+  <g fill="#16314a">
+    <polygon points="60,150 85,95 110,150"/><polygon points="95,150 125,80 155,150"/>
+    <polygon points="980,145 1005,90 1030,145"/><polygon points="1015,145 1045,78 1075,145"/>
+  </g>
+  <g>
+    <rect x="170" y="120" width="70" height="50" fill="#3a2a2a"/>
+    <polygon points="160,122 205,88 250,122" fill="#f4f8fb"/>
+    <rect x="185" y="135" width="14" height="16" fill="#ffd36b"/>
+    <rect x="210" y="135" width="14" height="16" fill="#ffd36b"/>
+    <rect x="225" y="96" width="10" height="18" fill="#3a2a2a"/>
+  </g>
+  <g>
+    <rect x="330" y="110" width="90" height="65" fill="#4a2f35"/>
+    <polygon points="318,112 375,70 432,112" fill="#f4f8fb"/>
+    <rect x="345" y="128" width="16" height="18" fill="#ffd36b"/>
+    <rect x="385" y="128" width="16" height="18" fill="#ffd36b"/>
+    <rect x="362" y="150" width="14" height="25" fill="#2a1a1a"/>
+  </g>
+  <g>
+    <rect x="520" y="95" width="60" height="85" fill="#3a3550"/>
+    <polygon points="512,97 550,50 588,97" fill="#f4f8fb"/>
+    <rect x="540" y="68" width="20" height="20" fill="#ffd36b"/>
+    <rect x="540" y="115" width="20" height="20" fill="#ffd36b"/>
+    <rect x="545" y="150" width="10" height="30" fill="#2a1a1a"/>
+  </g>
+  <g>
+    <rect x="680" y="118" width="85" height="55" fill="#3d3a2a"/>
+    <polygon points="670,120 722,82 775,120" fill="#f4f8fb"/>
+    <rect x="695" y="134" width="14" height="16" fill="#ffd36b"/>
+    <rect x="735" y="134" width="14" height="16" fill="#ffd36b"/>
+    <rect x="745" y="92" width="10" height="18" fill="#3d3a2a"/>
+  </g>
+  <g>
+    <rect x="850" y="112" width="80" height="62" fill="#4a2f35"/>
+    <polygon points="840,114 890,74 940,114" fill="#f4f8fb"/>
+    <rect x="865" y="130" width="14" height="16" fill="#ffd36b"/>
+    <rect x="900" y="130" width="14" height="16" fill="#ffd36b"/>
+  </g>
+  <g>
+    <rect x="1090" y="125" width="66" height="50" fill="#3a2a2a"/>
+    <polygon points="1080,127 1123,92 1166,127" fill="#f4f8fb"/>
+    <rect x="1105" y="140" width="12" height="14" fill="#ffd36b"/>
+    <rect x="1130" y="140" width="12" height="14" fill="#ffd36b"/>
+  </g>
+  <g fill="#1d5a3c">
+    <polygon points="280,170 300,120 320,170"/><polygon points="450,172 470,125 490,172"/>
+    <polygon points="610,172 628,130 646,172"/><polygon points="790,172 810,122 830,172"/>
+    <polygon points="1000,174 1022,125 1044,174"/>
+  </g>
+  <path d="M0 172 Q200 158 400 170 T800 168 T1200 165 L1200 190 L0 190 Z" fill="#f4f8fb"/>
 </svg>
 
 <canvas id="snow"></canvas>
 
-<div class="visits">Visitors<br><!-- Traffic Counter https://counter.gratis BEGINN --> <a href='https://counter.gratis/?language=en&ID=97f4d217' target='_top'><img src='data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==' id='cg_97f4d217' alt='Free Counter' title='Counter Statistics'><noscript><img src='https://besucherzaehler.gratis/counter.php?ID=97f4d217&STYLE=1' alt='Free Counter' title='Counter Statistics'></noscript></a><script>(function(i,c){i.src=c+'&LANG='+encodeURIComponent(navigator.language)+'&RES='+screen.width+'x'+screen.height+'&REF='+encodeURIComponent(document.referrer)+'&LOC='+encodeURIComponent(location.href)+'&NAVI='+encodeURIComponent(navigator.userAgent)})(document.getElementById('cg_97f4d217'),'https://besucherzaehler.gratis/counter.php?ID=97f4d217&STYLE=1')</script> <!-- Traffic Counter https://counter.gratis ENDE --></div>
+<div class="visits">Visitors<br>
+<!-- Traffic Counter https://counter.gratis BEGINN -->
+<a href='https://counter.gratis/?language=en&ID=97f4d217' target='_top'><img src='data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==' id='cg_97f4d217' alt='Free Counter' title='Counter Statistics'><noscript><img src='https://besucherzaehler.gratis/counter.php?ID=97f4d217&STYLE=1' alt='Free Counter' title='Counter Statistics'></noscript></a><script>(function(i,c){i.src=c+'&LANG='+encodeURIComponent(navigator.language)+'&RES='+screen.width+'x'+screen.height+'&REF='+encodeURIComponent(document.referrer)+'&LOC='+encodeURIComponent(location.href)+'&NAVI='+encodeURIComponent(navigator.userAgent)})(document.getElementById('cg_97f4d217'),'https://besucherzaehler.gratis/counter.php?ID=97f4d217&STYLE=1')</script>
+<!-- Traffic Counter https://counter.gratis ENDE -->
+</div>
 
 <div class="wrap">
-<h1><svg class="hat" viewBox="0 0 54 44" xmlns="http://www.w3.org/2000/svg"><path d="M6 38 Q10 6 36 8 Q30 22 48 34 Z" fill="#d62839"/><rect x="2" y="32" width="48" height="10" rx="5" fill="#ffffff"/><circle cx="38" cy="8" r="6" fill="#ffffff"/></svg>Hunter Liston's Merch</h1>
-<div class="countdown">
-<div class="lights top"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
-<div class="lights bottom"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
-<div class="label">Black Friday Sale Starts In</div>
-<div class="time" id="timer">Loading...</div>
-</div>
-<p class="tagline">Hunter Liston's Official gear.</p>
-<div class="grid">
+  <h1><svg class="hat" onclick="hoho()" viewBox="0 0 54 44" xmlns="http://www.w3.org/2000/svg"><path d="M6 38 Q10 6 36 8 Q30 22 48 34 Z" fill="#d62839"/><rect x="2" y="32" width="48" height="10" rx="5" fill="#ffffff"/><circle cx="38" cy="8" r="6" fill="#ffffff"/></svg>Hunter Liston's Merch</h1>
 
-<div class="card">
-<div class="pic"><img src="frunt.avif" alt="Shirt"></div>
-<h2>Shirt</h2>
-<div class="price">$25</div>
-<button class="view" onclick="openGallery('shirt')">View</button>
-<a class="buy" href="https://hunter-liston-shop.fourthwall.com/products/hunters-dayly">Buy Now</a>
-</div>
+  <div class="countdown">
+    <div class="lights top"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+    <div class="lights bottom"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+    <div class="label">Black Friday Sale Starts In</div>
+    <div class="time" id="timer">Loading...</div>
+  </div>
 
-<div class="card">
-<div class="pic"><img src="656cc4f4-2488-407e-be1c-c547280d3a0d.avif" alt="Hoodie"></div>
-<h2>Hoodie</h2>
-<div class="price">$47</div>
-<button class="view" onclick="openGallery('hoodie')">View</button>
-<a class="buy" href="https://hunter-liston-shop.fourthwall.com/products/hoodie">Buy Now</a>
-</div>
+  <p class="tagline">Hunter Liston's Official gear.</p>
 
-<div class="card">
-<div class="pic"><img src="f399b0c9-8cc8-4286-8963-c96825bd3772.avif" alt="Hat"></div>
-<h2>Hat</h2>
-<div class="price">$22</div>
-<button class="view" onclick="openGallery('hat')">View</button>
-<a class="buy" href="https://hunter-liston-shop.fourthwall.com/products/hat">Buy Now</a>
-</div>
+  <div class="grid">
+    <div class="card">
+      <div class="pic"><img src="frunt.avif" alt="Shirt"></div>
+      <h2>Shirt</h2>
+      <div class="price">$25</div>
+      <button class="view" onclick="openGallery('shirt')">View</button>
+      <a class="buy" href="https://hunter-liston-shop.fourthwall.com/products/hunters-dayly">Buy Now</a>
+    </div>
+    <div class="card">
+      <div class="pic"><img src="656cc4f4-2488-407e-be1c-c547280d3a0d.avif" alt="Hoodie"></div>
+      <h2>Hoodie</h2>
+      <div class="price">$47</div>
+      <button class="view" onclick="openGallery('hoodie')">View</button>
+      <a class="buy" href="https://hunter-liston-shop.fourthwall.com/products/hoodie">Buy Now</a>
+    </div>
+    <div class="card">
+      <div class="pic"><img src="f399b0c9-8cc8-4286-8963-c96825bd3772.avif" alt="Hat"></div>
+      <h2>Hat</h2>
+      <div class="price">$22</div>
+      <button class="view" onclick="openGallery('hat')">View</button>
+      <a class="buy" href="https://hunter-liston-shop.fourthwall.com/products/hat">Buy Now</a>
+    </div>
+    <div class="card">
+      <div class="pic"><img src="ead98079-388c-472f-b86d-ffa9eef0e3c8.avif" alt="Mug"></div>
+      <h2>Mug</h2>
+      <div class="price">$12/$14</div>
+      <button class="view" onclick="openGallery('mug')">View</button>
+      <a class="buy" href="https://hunter-liston-shop.fourthwall.com/products/mug">Buy Now</a>
+    </div>
+    <div class="card">
+      <div class="pic"><img src="2f051fb1-a378-4422-80eb-2eec4f6d9178.avif" alt="iPhone case"></div>
+      <h2>IPhone case</h2>
+      <div class="price">$19</div>
+      <button class="view" onclick="openGallery('case')">View</button>
+      <a class="buy" href="https://hunter-liston-shop.fourthwall.com/products/iphone-case">Buy Now</a>
+    </div>
+    <div class="card">
+      <div class="pic"><img src="f733e2cb-a437-4cd3-acbb-b49df3013fe8.webp" alt="Pants"></div>
+      <h2>Pants</h2>
+      <div class="price">Out of Stock</div>
+      <button class="view" onclick="openGallery('pants')">View</button>
+      <a class="buy" href="https://hunter-liston-shop.fourthwall.com/products/pants">Buy Now</a>
+    </div>
+  </div>
 
-<div class="card">
-<div class="pic"><img src="ead98079-388c-472f-b86d-ffa9eef0e3c8.avif" alt="Mug"></div>
-<h2>Mug</h2>
-<div class="price">$12/$14</div>
-<button class="view" onclick="openGallery('mug')">View</button>
-<a class="buy" href="https://hunter-liston-shop.fourthwall.com/products/mug">Buy Now</a>
-</div>
-
-<div class="card">
-<div class="pic"><img src="2f051fb1-a378-4422-80eb-2eec4f6d9178.avif" alt="iPhone case"></div>
-<h2>IPhone case</h2>
-<div class="price">$19</div>
-<button class="view" onclick="openGallery('case')">View</button>
-<a class="buy" href="https://hunter-liston-shop.fourthwall.com/products/iphone-case">Buy Now</a>
-</div>
-
-<div class="card">
-<div class="pic"><img src="f733e2cb-a437-4cd3-acbb-b49df3013fe8.webp" alt="Pants"></div>
-<h2>Pants</h2>
-<div class="price">Out of Stock</div>
-<button class="view" onclick="openGallery('pants')">View</button>
-<a class="buy" href="https://hunter-liston-shop.fourthwall.com/products/pants">Buy Now</a>
-</div>
-
-</div>
-<a class="home" href="https://hinter78.github.io/hunter78.github.io/">Back to My Links</a>
+  <a class="home" href="https://hinter78.github.io/hunter78.github.io/">Back to My Links</a>
 </div>
 
 <audio id="xmas" src="nastelbom-christmas-christmas-holiday-643248.mp3" loop></audio>
+<audio id="hohoho" src="voicebosch-ho-ho-ho-merry-christmas-santa-claus-181123.mp3"></audio>
 <button id="musicbtn" onclick="toggleMusic()">Play Music</button>
 
 <div id="modal">
-<div class="name" id="gname"></div>
-<img id="gimg" src="" alt="Product photo">
-<div class="nav">
-<button onclick="step(-1)">&lt; Back</button>
-<span id="gcount"></span>
-<button onclick="step(1)">Next &gt;</button>
-</div>
-<button class="close" onclick="closeGallery()">Close</button>
+  <div class="name" id="gname"></div>
+  <img id="gimg" src="" alt="Product photo">
+  <div class="nav">
+    <button onclick="step(-1)">&lt; Back</button>
+    <span id="gcount"></span>
+    <button onclick="step(1)">Next &gt;</button>
+  </div>
+  <button class="close" onclick="closeGallery()">Close</button>
 </div>
 
 <script>
 // Add more pictures by adding a comma and a new file name in quotes.
 var gallery = {
-  shirt:  { name: "Shirt",       pics: ["frunt.avif", "back.avif"] },
-  hoodie: { name: "Hoodie",      pics: ["656cc4f4-2488-407e-be1c-c547280d3a0d.avif", "i.webp"] },
-  hat:    { name: "Hat",         pics: ["f399b0c9-8cc8-4286-8963-c96825bd3772.avif", "p.webp"] },
-  mug:    { name: "Mug",         pics: ["ead98079-388c-472f-b86d-ffa9eef0e3c8.avif"] },
+  shirt:  { name: "Shirt",  pics: ["frunt.avif", "back.avif"] },
+  hoodie: { name: "Hoodie", pics: ["656cc4f4-2488-407e-be1c-c547280d3a0d.avif", "i.webp"] },
+  hat:    { name: "Hat",    pics: ["f399b0c9-8cc8-4286-8963-c96825bd3772.avif", "p.webp"] },
+  mug:    { name: "Mug",    pics: ["ead98079-388c-472f-b86d-ffa9eef0e3c8.avif"] },
   case:   { name: "iPhone case", pics: ["2f051fb1-a378-4422-80eb-2eec4f6d9178.avif"] },
-  pants:  { name: "Pants",       pics: ["f733e2cb-a437-4cd3-acbb-b49df3013fe8.webp", "7.webp"] }
+  pants:  { name: "Pants",  pics: ["f733e2cb-a437-4cd3-acbb-b49df3013fe8.webp", "7.webp"] }
 };
 var current = null;
 var index = 0;
+
 function show() {
   var item = gallery[current];
   document.getElementById('gname').textContent = item.name;
@@ -233,6 +245,13 @@ function toggleMusic() {
     song.pause();
     btn.textContent = 'Play Music';
   }
+}
+
+// Santa hat Easter egg: plays the real ho ho ho file
+function hoho() {
+  var s = document.getElementById('hohoho');
+  s.currentTime = 0;
+  s.play();
 }
 
 // Falling snow
@@ -277,7 +296,10 @@ function tick() {
   var now = new Date().getTime();
   var diff = target - now;
   var box = document.getElementById('timer');
-  if (diff <= 0) { box.textContent = 'The Black Friday sale is live!'; return; }
+  if (diff <= 0) {
+    box.textContent = 'The Black Friday sale is live!';
+    return;
+  }
   var days = Math.floor(diff / (1000 * 60 * 60 * 24));
   var hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
   var mins = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
