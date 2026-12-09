@@ -55,11 +55,26 @@ background-image:
     }
     a.buy:hover { background: #a83240; }
     a.home { display: inline-block; margin-top: 36px; color: #f5e6c8; }
+    .countdown {
+      max-width: 520px;
+      margin: 0 auto 28px;
+      padding: 16px;
+      border-radius: 16px;
+      background: rgba(0, 0, 0, 0.85);
+      border: 1px solid rgba(245, 230, 200, 0.4);
+      color: #f5e6c8;
+    }
+    .countdown .label { font-size: 0.9rem; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 8px; }
+    .countdown .time { font-size: 1.6rem; font-weight: bold; }
   </style>
 </head>
 <body>
   <div class="wrap">
     <h1>Hunter Liston's Merch</h1>
+    <div class="countdown">
+  <div class="label">Black Friday Sale Starts In</div>
+  <div class="time" id="timer">Loading...</div>
+</div>
     <p class="tagline">Rep the channel. Official gear.</p>
 
     <div class="grid">
@@ -108,5 +123,30 @@ background-image:
     </div>
     <a class="home" href="https://hinter78.github.io/hunter78.github.io/">Back to My Links</a>
   </div>
+<script>
+  // December 1, 2027 at midnight Mountain time (UTC-7, so 07:00 UTC)
+  var target = new Date('2027-12-01T00:00:00-07:00').getTime();
+
+  function tick() {
+    var now = new Date().getTime();
+    var diff = target - now;
+    var box = document.getElementById('timer');
+
+    if (diff <= 0) {
+      box.textContent = 'The Black Friday sale is live!';
+      return;
+    }
+
+    var days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    var hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    var mins = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+    var secs = Math.floor((diff % (1000 * 60)) / 1000);
+
+    box.textContent = days + 'd ' + hours + 'h ' + mins + 'm ' + secs + 's';
+  }
+
+  tick();
+  setInterval(tick, 1000);
+</script>
 </body>
 </html>
