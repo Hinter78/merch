@@ -6,22 +6,24 @@
 <title>Hunter Liston's Merch</title>
 <style>
 * { box-sizing: border-box; }
-body { margin: 0; font-family: Arial, Helvetica, sans-serif; background-color: #5a1a1f; background-image: repeating-linear-gradient(0deg, rgba(0,0,0,0.25) 0px, rgba(0,0,0,0.25) 18px, transparent 18px, transparent 60px), repeating-linear-gradient(90deg, rgba(0,0,0,0.25) 0px, rgba(0,0,0,0.25) 18px, transparent 18px, transparent 60px), repeating-linear-gradient(0deg, rgba(255,255,255,0.08) 0px, rgba(255,255,255,0.08) 4px, transparent 4px, transparent 60px), repeating-linear-gradient(90deg, rgba(255,255,255,0.08) 0px, rgba(255,255,255,0.08) 4px, transparent 4px, transparent 60px); color: #ffffff; min-height: 100vh; padding: 40px 16px; }
-.wrap { max-width: 900px; margin: 0 auto; text-align: center; }
-h1 { font-size: 2.2rem; margin-bottom: 4px; color: #f5e6c8; }
-p.tagline { color: #f5e6c8; margin-top: 0; margin-bottom: 36px; }
+body { margin: 0; font-family: Arial, Helvetica, sans-serif; background: linear-gradient(to bottom, #0b1d3a 0%, #1b3a5c 55%, #2f5d7c 100%); background-attachment: fixed; color: #ffffff; min-height: 100vh; padding: 40px 16px 200px; position: relative; }
+#village { position: fixed; left: 0; bottom: 0; width: 100%; height: 190px; z-index: 0; pointer-events: none; }
+#snow { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
+.wrap { position: relative; z-index: 2; max-width: 900px; margin: 0 auto; text-align: center; }
+h1 { font-size: 2.2rem; margin-bottom: 4px; color: #f5e6c8; text-shadow: 0 2px 8px rgba(0,0,0,0.6); }
+p.tagline { color: #f5e6c8; margin-top: 0; margin-bottom: 36px; text-shadow: 0 2px 6px rgba(0,0,0,0.6); }
 .grid { display: flex; flex-wrap: wrap; gap: 20px; justify-content: center; }
-.card { width: 260px; padding: 20px; border-radius: 16px; background: rgba(0, 0, 0, 0.85); border: 1px solid rgba(255, 255, 255, 0.2); }
+.card { width: 260px; padding: 20px; border-radius: 16px; background: rgba(5, 15, 30, 0.88); border: 1px solid rgba(245, 230, 200, 0.35); }
 .pic { height: 180px; border-radius: 12px; background: rgba(0, 0, 0, 0.4); display: flex; align-items: center; justify-content: center; color: #8f8fc7; margin-bottom: 14px; overflow: hidden; }
 .pic img { width: 100%; height: 100%; object-fit: cover; }
 h2 { margin: 0 0 6px; font-size: 1.2rem; color: #f5e6c8; }
 .price { color: #f5e6c8; margin-bottom: 14px; }
-a.buy { display: block; padding: 12px; border-radius: 10px; text-decoration: none; font-weight: bold; color: #ffffff; background: #8b2530; }
-a.buy:hover { background: #a83240; }
+a.buy { display: block; padding: 12px; border-radius: 10px; text-decoration: none; font-weight: bold; color: #ffffff; background: #b3263a; }
+a.buy:hover { background: #cc3349; }
 button.view { display: block; width: 100%; margin-bottom: 10px; padding: 12px; border-radius: 10px; border: 1px solid #f5e6c8; background: transparent; color: #f5e6c8; font-weight: bold; font-size: 1rem; cursor: pointer; }
 button.view:hover { background: rgba(245, 230, 200, 0.15); }
-a.home { display: inline-block; margin-top: 36px; color: #f5e6c8; }
-.countdown { max-width: 520px; margin: 0 auto 28px; padding: 16px; border-radius: 16px; background: rgba(0, 0, 0, 0.85); border: 1px solid rgba(245, 230, 200, 0.4); color: #f5e6c8; }
+a.home { display: inline-block; margin-top: 36px; color: #f5e6c8; text-shadow: 0 2px 6px rgba(0,0,0,0.7); }
+.countdown { max-width: 520px; margin: 0 auto 28px; padding: 16px; border-radius: 16px; background: rgba(5, 15, 30, 0.88); border: 1px solid rgba(245, 230, 200, 0.4); color: #f5e6c8; }
 .countdown .label { font-size: 0.9rem; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 8px; }
 .countdown .time { font-size: 1.6rem; font-weight: bold; }
 .visits{position:absolute;top:10px;right:10px;background:rgba(0,0,0,0.6);padding:6px 10px;border-radius:8px;color:#f5e6c8;font-size:12px;z-index:50;text-align:center}
@@ -30,12 +32,70 @@ a.home { display: inline-block; margin-top: 36px; color: #f5e6c8; }
 #modal img { max-width: 100%; max-height: 70vh; border-radius: 12px; }
 #modal .name { color: #f5e6c8; font-size: 1.3rem; font-weight: bold; margin-bottom: 12px; }
 #modal .nav { margin-top: 16px; display: flex; gap: 12px; align-items: center; color: #f5e6c8; }
-#modal .nav button, #modal .close { padding: 10px 18px; border-radius: 10px; border: 1px solid #f5e6c8; background: #8b2530; color: #ffffff; font-weight: bold; font-size: 1rem; cursor: pointer; }
+#modal .nav button, #modal .close { padding: 10px 18px; border-radius: 10px; border: 1px solid #f5e6c8; background: #b3263a; color: #ffffff; font-weight: bold; font-size: 1rem; cursor: pointer; }
 #modal .close { margin-top: 16px; background: transparent; color: #f5e6c8; }
 </style>
 </head>
 <body>
+
+<svg id="village" viewBox="0 0 1200 190" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">
+<path d="M0 150 Q150 100 300 140 T600 130 T900 140 T1200 120 L1200 190 L0 190 Z" fill="#243f5c"/>
+<g fill="#16314a">
+<polygon points="60,150 85,95 110,150"/><polygon points="95,150 125,80 155,150"/>
+<polygon points="980,145 1005,90 1030,145"/><polygon points="1015,145 1045,78 1075,145"/>
+</g>
+<g>
+<rect x="170" y="120" width="70" height="50" fill="#3a2a2a"/>
+<polygon points="160,122 205,88 250,122" fill="#f4f8fb"/>
+<rect x="185" y="135" width="14" height="16" fill="#ffd36b"/>
+<rect x="210" y="135" width="14" height="16" fill="#ffd36b"/>
+<rect x="225" y="96" width="10" height="18" fill="#3a2a2a"/>
+</g>
+<g>
+<rect x="330" y="110" width="90" height="65" fill="#4a2f35"/>
+<polygon points="318,112 375,70 432,112" fill="#f4f8fb"/>
+<rect x="345" y="128" width="16" height="18" fill="#ffd36b"/>
+<rect x="385" y="128" width="16" height="18" fill="#ffd36b"/>
+<rect x="362" y="150" width="14" height="25" fill="#2a1a1a"/>
+</g>
+<g>
+<rect x="520" y="95" width="60" height="85" fill="#3a3550"/>
+<polygon points="512,97 550,50 588,97" fill="#f4f8fb"/>
+<rect x="540" y="68" width="20" height="20" fill="#ffd36b"/>
+<rect x="540" y="115" width="20" height="20" fill="#ffd36b"/>
+<rect x="545" y="150" width="10" height="30" fill="#2a1a1a"/>
+</g>
+<g>
+<rect x="680" y="118" width="85" height="55" fill="#3d3a2a"/>
+<polygon points="670,120 722,82 775,120" fill="#f4f8fb"/>
+<rect x="695" y="134" width="14" height="16" fill="#ffd36b"/>
+<rect x="735" y="134" width="14" height="16" fill="#ffd36b"/>
+<rect x="745" y="92" width="10" height="18" fill="#3d3a2a"/>
+</g>
+<g>
+<rect x="850" y="112" width="80" height="62" fill="#4a2f35"/>
+<polygon points="840,114 890,74 940,114" fill="#f4f8fb"/>
+<rect x="865" y="130" width="14" height="16" fill="#ffd36b"/>
+<rect x="900" y="130" width="14" height="16" fill="#ffd36b"/>
+</g>
+<g>
+<rect x="1090" y="125" width="66" height="50" fill="#3a2a2a"/>
+<polygon points="1080,127 1123,92 1166,127" fill="#f4f8fb"/>
+<rect x="1105" y="140" width="12" height="14" fill="#ffd36b"/>
+<rect x="1130" y="140" width="12" height="14" fill="#ffd36b"/>
+</g>
+<g fill="#1d5a3c">
+<polygon points="280,170 300,120 320,170"/><polygon points="450,172 470,125 490,172"/>
+<polygon points="610,172 628,130 646,172"/><polygon points="790,172 810,122 830,172"/>
+<polygon points="1000,174 1022,125 1044,174"/>
+</g>
+<path d="M0 172 Q200 158 400 170 T800 168 T1200 165 L1200 190 L0 190 Z" fill="#f4f8fb"/>
+</svg>
+
+<canvas id="snow"></canvas>
+
 <div class="visits">Visitors<br><!-- Traffic Counter https://counter.gratis BEGINN --> <a href='https://counter.gratis/?language=en&ID=97f4d217' target='_top'><img src='data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==' id='cg_97f4d217' alt='Free Counter' title='Counter Statistics'><noscript><img src='https://besucherzaehler.gratis/counter.php?ID=97f4d217&STYLE=1' alt='Free Counter' title='Counter Statistics'></noscript></a><script>(function(i,c){i.src=c+'&LANG='+encodeURIComponent(navigator.language)+'&RES='+screen.width+'x'+screen.height+'&REF='+encodeURIComponent(document.referrer)+'&LOC='+encodeURIComponent(location.href)+'&NAVI='+encodeURIComponent(navigator.userAgent)})(document.getElementById('cg_97f4d217'),'https://besucherzaehler.gratis/counter.php?ID=97f4d217&STYLE=1')</script> <!-- Traffic Counter https://counter.gratis ENDE --></div>
+
 <div class="wrap">
 <h1>Hunter Liston's Merch</h1>
 <div class="countdown">
@@ -143,6 +203,42 @@ function step(n) {
 document.getElementById('modal').addEventListener('click', function(e) {
   if (e.target === this) { closeGallery(); }
 });
+
+// Falling snow
+var canvas = document.getElementById('snow');
+var ctx = canvas.getContext('2d');
+var flakes = [];
+function sizeCanvas() {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+}
+sizeCanvas();
+window.addEventListener('resize', sizeCanvas);
+for (var i = 0; i < 140; i++) {
+  flakes.push({
+    x: Math.random() * window.innerWidth,
+    y: Math.random() * window.innerHeight,
+    r: Math.random() * 3 + 1,
+    speed: Math.random() * 1 + 0.5,
+    drift: Math.random() * 2 * Math.PI
+  });
+}
+function snowFrame() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  ctx.fillStyle = 'rgba(255,255,255,0.9)';
+  for (var i = 0; i < flakes.length; i++) {
+    var f = flakes[i];
+    f.y += f.speed;
+    f.drift += 0.02;
+    f.x += Math.sin(f.drift) * 0.6;
+    if (f.y > canvas.height) { f.y = -5; f.x = Math.random() * canvas.width; }
+    ctx.beginPath();
+    ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  requestAnimationFrame(snowFrame);
+}
+snowFrame();
 
 // Black Friday countdown: December 1, 2027 at midnight Mountain time
 var target = new Date('2027-12-01T00:00:00-07:00').getTime();
