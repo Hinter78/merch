@@ -60,7 +60,7 @@ a.home { display: inline-block; margin-top: 36px; color: #f5e6c8; text-shadow: 0
 #bubble.show { opacity: 1; }
 
 /* Christmas visitor counter */
-.visits { position: absolute; top: 64px; right: 14px; z-index: 50; text-align: center; padding: 18px 16px 10px; min-width: 96px; border-radius: 14px; color: #f5e6c8; font-size: 12px; background: rgba(5, 15, 30, 0.88); border: 3px solid transparent; background-image: linear-gradient(rgba(5, 15, 30, 0.92), rgba(5, 15, 30, 0.92)), repeating-linear-gradient(45deg, #d62839 0 8px, #ffffff 8px 16px, #1f7a45 16px 24px); background-origin: border-box; background-clip: padding-box, border-box; box-shadow: 0 0 14px rgba(255, 210, 59, 0.35); }
+.visits { position: absolute; top: 84px; right: 14px; z-index: 50; text-align: center; padding: 18px 16px 10px; min-width: 96px; border-radius: 14px; color: #f5e6c8; font-size: 12px; background: rgba(5, 15, 30, 0.88); border: 3px solid transparent; background-image: linear-gradient(rgba(5, 15, 30, 0.92), rgba(5, 15, 30, 0.92)), repeating-linear-gradient(45deg, #d62839 0 8px, #ffffff 8px 16px, #1f7a45 16px 24px); background-origin: border-box; background-clip: padding-box, border-box; box-shadow: 0 0 14px rgba(255, 210, 59, 0.35); }
 .visits .vlabel { display: block; margin-bottom: 4px; color: #ffd23b; font-weight: bold; letter-spacing: 2px; text-transform: uppercase; font-size: 11px; text-shadow: 0 0 8px rgba(255, 210, 59, 0.8); }
 .visits .vlights { position: absolute; top: -7px; left: 0; width: 100%; display: flex; justify-content: space-around; padding: 0 8px; pointer-events: none; }
 .visits .vlights span { display: block; width: 8px; height: 11px; border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%; animation: twinkle 1.4s infinite alternate; }
@@ -69,13 +69,13 @@ a.home { display: inline-block; margin-top: 36px; color: #f5e6c8; text-shadow: 0
 .visits .vlights span:nth-child(4n+3) { background: #3bff7a; box-shadow: 0 0 8px 2px #3bff7a; animation-delay: 0.6s; }
 .visits .vlights span:nth-child(4n+4) { background: #3b9bff; box-shadow: 0 0 8px 2px #3b9bff; animation-delay: 0.9s; }
 .visits .holly { position: absolute; bottom: -10px; left: -10px; width: 30px; height: 26px; pointer-events: none; }
-@media (max-width: 600px) { .visits { top: 58px; right: 8px; padding: 16px 12px 8px; min-width: 84px; } }
+@media (max-width: 600px) { body { padding-top: 110px; } .visits { position: absolute; top: 6px; right: 7%; left: auto; width: auto; margin: 0; padding: 16px 10px 8px; min-width: 80px; } }
 
 /* Notification button, fixed top right on desktop and phone */
-#notifybtn { position: fixed; top: 14px; right: 14px; z-index: 80; padding: 10px 16px; border-radius: 30px; border: 1px solid #f5e6c8; background: rgba(5, 15, 30, 0.92); color: #f5e6c8; font-weight: bold; font-size: 0.9rem; cursor: pointer; box-shadow: 0 0 12px rgba(255, 210, 59, 0.45); }
+#notifybtn { position: absolute; top: 14px; right: 14px; z-index: 80; padding: 10px 16px; border-radius: 30px; border: 1px solid #f5e6c8; background: rgba(5, 15, 30, 0.92); color: #f5e6c8; font-weight: bold; font-size: 0.9rem; cursor: pointer; box-shadow: 0 0 12px rgba(255, 210, 59, 0.45); }
 #notifybtn:hover { background: #1f7a45; }
 #notifybtn.on { background: #1f7a45; color: #ffffff; }
-@media (max-width: 600px) { #notifybtn { top: 8px; right: 8px; padding: 8px 12px; font-size: 0.78rem; max-width: 150px; line-height: 1.2; } }
+@media (max-width: 600px) { #notifybtn { top: 6px; left: 7%; right: auto; padding: 8px 12px; font-size: 0.78rem; max-width: 150px; line-height: 1.2; } }
 
 #musicbtn { position: fixed; bottom: 16px; left: 16px; z-index: 60; padding: 12px 18px; border-radius: 30px; border: 1px solid #f5e6c8; background: rgba(5, 15, 30, 0.9); color: #f5e6c8; font-weight: bold; font-size: 1rem; cursor: pointer; }
 #musicbtn:hover { background: #1f7a45; }
