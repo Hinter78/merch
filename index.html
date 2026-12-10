@@ -391,7 +391,7 @@ document.getElementById('modal').addEventListener('click', function(e) { if (e.t
 function toggleMusic() {
   var song = document.getElementById('xmas');
   var btn = document.getElementById('musicbtn');
-  if (song.paused) { song.volume = 0.05; song.play(); btn.textContent = 'Pause Music'; }
+  if (song.paused) { song.volume = 0.5; song.play(); btn.textContent = 'Pause Music'; }
   else { song.pause(); btn.textContent = 'Play Music'; }
 }
 function hoho() { var s = document.getElementById('hohoho'); s.currentTime = 0; s.play(); }
