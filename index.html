@@ -58,7 +58,25 @@ a.home { display: inline-block; margin-top: 36px; color: #f5e6c8; text-shadow: 0
 @keyframes wave { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(-35deg); } }
 #bubble { position: fixed; right: 40px; bottom: 175px; z-index: 65; padding: 8px 14px; border-radius: 14px; background: #ffffff; color: #0b1d3a; font-weight: bold; font-size: 0.95rem; opacity: 0; transition: opacity 0.3s; pointer-events: none; }
 #bubble.show { opacity: 1; }
-.visits{position:absolute;top:10px;right:10px;background:rgba(0,0,0,0.6);padding:6px 10px;border-radius:8px;color:#f5e6c8;font-size:12px;z-index:50;text-align:center}
+
+/* Christmas visitor counter */
+.visits { position: absolute; top: 64px; right: 14px; z-index: 50; text-align: center; padding: 18px 16px 10px; min-width: 96px; border-radius: 14px; color: #f5e6c8; font-size: 12px; background: rgba(5, 15, 30, 0.88); border: 3px solid transparent; background-image: linear-gradient(rgba(5, 15, 30, 0.92), rgba(5, 15, 30, 0.92)), repeating-linear-gradient(45deg, #d62839 0 8px, #ffffff 8px 16px, #1f7a45 16px 24px); background-origin: border-box; background-clip: padding-box, border-box; box-shadow: 0 0 14px rgba(255, 210, 59, 0.35); }
+.visits .vlabel { display: block; margin-bottom: 4px; color: #ffd23b; font-weight: bold; letter-spacing: 2px; text-transform: uppercase; font-size: 11px; text-shadow: 0 0 8px rgba(255, 210, 59, 0.8); }
+.visits .vlights { position: absolute; top: -7px; left: 0; width: 100%; display: flex; justify-content: space-around; padding: 0 8px; pointer-events: none; }
+.visits .vlights span { display: block; width: 8px; height: 11px; border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%; animation: twinkle 1.4s infinite alternate; }
+.visits .vlights span:nth-child(4n+1) { background: #ff3b3b; box-shadow: 0 0 8px 2px #ff3b3b; }
+.visits .vlights span:nth-child(4n+2) { background: #ffd23b; box-shadow: 0 0 8px 2px #ffd23b; animation-delay: 0.3s; }
+.visits .vlights span:nth-child(4n+3) { background: #3bff7a; box-shadow: 0 0 8px 2px #3bff7a; animation-delay: 0.6s; }
+.visits .vlights span:nth-child(4n+4) { background: #3b9bff; box-shadow: 0 0 8px 2px #3b9bff; animation-delay: 0.9s; }
+.visits .holly { position: absolute; bottom: -10px; left: -10px; width: 30px; height: 26px; pointer-events: none; }
+@media (max-width: 600px) { .visits { top: 58px; right: 8px; padding: 16px 12px 8px; min-width: 84px; } }
+
+/* Notification button, fixed top right on desktop and phone */
+#notifybtn { position: fixed; top: 14px; right: 14px; z-index: 80; padding: 10px 16px; border-radius: 30px; border: 1px solid #f5e6c8; background: rgba(5, 15, 30, 0.92); color: #f5e6c8; font-weight: bold; font-size: 0.9rem; cursor: pointer; box-shadow: 0 0 12px rgba(255, 210, 59, 0.45); }
+#notifybtn:hover { background: #1f7a45; }
+#notifybtn.on { background: #1f7a45; color: #ffffff; }
+@media (max-width: 600px) { #notifybtn { top: 8px; right: 8px; padding: 8px 12px; font-size: 0.78rem; max-width: 150px; line-height: 1.2; } }
+
 #musicbtn { position: fixed; bottom: 16px; left: 16px; z-index: 60; padding: 12px 18px; border-radius: 30px; border: 1px solid #f5e6c8; background: rgba(5, 15, 30, 0.9); color: #f5e6c8; font-weight: bold; font-size: 1rem; cursor: pointer; }
 #musicbtn:hover { background: #1f7a45; }
 #gift { position: fixed; top: 0; left: 0; z-index: 70; width: 44px; height: 44px; display: none; cursor: pointer; filter: drop-shadow(0 0 8px rgba(255, 210, 59, 0.8)); }
@@ -79,6 +97,8 @@ a.home { display: inline-block; margin-top: 36px; color: #f5e6c8; text-shadow: 0
 </style>
 </head>
 <body>
+
+<button id="notifybtn" onclick="toggleNotify()">🔔 Get Notifications for Black Friday</button>
 
 <svg id="sky" style="position:fixed;top:0;left:0;width:100%;height:60%;z-index:0;pointer-events:none" viewBox="0 0 1200 400" preserveAspectRatio="xMidYMin slice" xmlns="http://www.w3.org/2000/svg">
   <circle cx="150" cy="90" r="38" fill="#f7f1d0" style="filter: drop-shadow(0 0 18px rgba(247,241,208,0.8))"/>
@@ -259,7 +279,10 @@ a.home { display: inline-block; margin-top: 36px; color: #f5e6c8; text-shadow: 0
   </div>
 </div>
 
-<div class="visits">Visitors<br>
+<div class="visits">
+<div class="vlights"><span></span><span></span><span></span><span></span><span></span></div>
+<svg class="holly" viewBox="0 0 30 26" xmlns="http://www.w3.org/2000/svg"><path d="M14 14 Q4 2 2 12 Q6 18 14 14 Z" fill="#1f7a45"/><path d="M14 14 Q26 4 28 14 Q22 20 14 14 Z" fill="#28a05b"/><circle cx="12" cy="18" r="3.5" fill="#ff3b3b"/><circle cx="17" cy="20" r="3.5" fill="#d62839"/></svg>
+<span class="vlabel">Visitors</span>
 <!-- Traffic Counter https://counter.gratis BEGINN -->
 <a href='https://counter.gratis/?language=en&ID=97f4d217' target='_top'><img src='data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==' id='cg_97f4d217' alt='Free Counter' title='Counter Statistics'><noscript><img src='https://besucherzaehler.gratis/counter.php?ID=97f4d217&STYLE=1' alt='Free Counter' title='Counter Statistics'></noscript></a><script>(function(i,c){i.src=c+'&LANG='+encodeURIComponent(navigator.language)+'&RES='+screen.width+'x'+screen.height+'&REF='+encodeURIComponent(document.referrer)+'&LOC='+encodeURIComponent(location.href)+'&NAVI='+encodeURIComponent(navigator.userAgent)})(document.getElementById('cg_97f4d217'),'https://besucherzaehler.gratis/counter.php?ID=97f4d217&STYLE=1')</script>
 <!-- Traffic Counter https://counter.gratis ENDE -->
@@ -269,8 +292,8 @@ a.home { display: inline-block; margin-top: 36px; color: #f5e6c8; text-shadow: 0
   <h1><svg class="hat" onclick="hoho()" viewBox="0 0 54 44" xmlns="http://www.w3.org/2000/svg"><path d="M6 38 Q10 6 36 8 Q30 22 48 34 Z" fill="#d62839"/><rect x="2" y="32" width="48" height="10" rx="5" fill="#ffffff"/><circle cx="38" cy="8" r="6" fill="#ffffff"/></svg>Hunter Liston's Merch</h1>
 
   <div class="countdown">
-    <div class="lights top"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
-    <div class="lights bottom"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+    <div class="lights top"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+    <div class="lights bottom"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
     <div class="lights left"><span></span><span></span><span></span><span></span></div>
     <div class="lights right"><span></span><span></span><span></span><span></span></div>
     <div class="label">Black Friday Sale Starts In</div>
@@ -406,11 +429,16 @@ function snowFrame() {
 snowFrame();
 
 var target = new Date('2027-12-01T00:00:00-07:00').getTime();
+var saleNotified = false;
 function tick() {
   var now = new Date().getTime();
   var diff = target - now;
   var box = document.getElementById('timer');
-  if (diff <= 0) { box.textContent = 'The Black Friday sale is live!'; return; }
+  if (diff <= 0) {
+    box.textContent = 'The Black Friday sale is live!';
+    if (!saleNotified) { saleNotified = true; notifySaleLive(); }
+    return;
+  }
   var days = Math.floor(diff / (1000 * 60 * 60 * 24));
   var hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
   var mins = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
@@ -419,6 +447,36 @@ function tick() {
 }
 tick();
 setInterval(tick, 1000);
+
+/* Black Friday notifications (works while the page is open) */
+var notifyBtn = document.getElementById('notifybtn');
+function notifySupported() { return ('Notification' in window); }
+function wantsNotify() { try { return localStorage.getItem('bfnotify') === 'yes'; } catch (e) { return false; } }
+function saveNotify(v) { try { if (v) { localStorage.setItem('bfnotify', 'yes'); } else { localStorage.removeItem('bfnotify'); } } catch (e) {} }
+function refreshNotifyBtn() {
+  if (!notifySupported()) { notifyBtn.textContent = '🔔 Notifications not supported'; return; }
+  if (Notification.permission === 'denied') { notifyBtn.textContent = '🔕 Notifications blocked'; notifyBtn.className = ''; return; }
+  if (Notification.permission === 'granted' && wantsNotify()) { notifyBtn.textContent = '✅ Notifications on'; notifyBtn.className = 'on'; }
+  else { notifyBtn.textContent = '🔔 Get notifications for Black Friday'; notifyBtn.className = ''; }
+}
+function toggleNotify() {
+  if (!notifySupported()) { alert('Sorry, this browser does not support notifications.'); return; }
+  if (Notification.permission === 'denied') { alert('Notifications are blocked. Turn them on in your browser settings for this site.'); return; }
+  if (Notification.permission === 'granted' && wantsNotify()) { saveNotify(false); refreshNotifyBtn(); return; }
+  Notification.requestPermission().then(function(result) {
+    if (result === 'granted') {
+      saveNotify(true);
+      new Notification("You're in! 🎄", { body: "We'll let you know when the Black Friday sale goes live." });
+    }
+    refreshNotifyBtn();
+  });
+}
+function notifySaleLive() {
+  if (notifySupported() && Notification.permission === 'granted' && wantsNotify()) {
+    new Notification('Black Friday is live! 🎁', { body: "Hunter Liston's Merch sale just started. Go grab your gear!" });
+  }
+}
+refreshNotifyBtn();
 
 var gift = document.getElementById('gift');
 var giftOpened = false;
